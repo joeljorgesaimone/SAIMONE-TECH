@@ -15,16 +15,19 @@ if (formOrcamento) {
   formOrcamento.addEventListener('submit', function(e) {
     e.preventDefault();
 
-    const nome = document.getElementById('nome').value;
+    const nome = document.getElementById('nome').value.trim();
     const servico = document.getElementById('servico').value;
-    const mensagem = document.getElementById('mensagem').value;
+    const mensagem = document.getElementById('mensagem').value.trim();
 
-    // Substitua pelo seu número real com o indicativo 258
     const telefoneWhatsApp = "258835143454";
 
-    const texto = `Olá, Saimone Tech!%0A%0A*Nome:* ${nome}%0A*Serviço desejado:* ${servico}%0A*Detalhes:* ${mensagem}`;
-    const url = `https://wa.me{telefoneWhatsApp}?text=${texto}`;
+    const textoPuro = `Olá, Saimone Tech!\n\n*Nome:* ${nome}\n*Serviço desejado:* ${servico}\n*Detalhes:* ${mensagem}`;
+    const textoCodificado = encodeURIComponent(textoPuro);
+
+    // Usa ://whatsapp.com que funciona tanto no celular quanto no WhatsApp Web do PC
+    const url = `https://://whatsapp.com/send?phone=${telefoneWhatsApp}&text=${textoCodificado}`;
 
     window.open(url, '_blank');
   });
 }
+
