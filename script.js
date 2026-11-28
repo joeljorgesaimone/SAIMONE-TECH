@@ -8,7 +8,7 @@ if (btnMobile) {
   });
 }
 
-// 2. Envio de formulário direto para o WhatsApp da Saimone Tech
+// 2. Envio inteligente para o WhatsApp (Telemóvel ou PC)
 const formOrcamento = document.getElementById('form-orcamento');
 
 if (formOrcamento) {
@@ -24,17 +24,29 @@ if (formOrcamento) {
     const textoPuro = `Olá, Saimone Tech!\n\n*Nome:* ${nome}\n*Serviço desejado:* ${servico}\n*Detalhes:* ${mensagem}`;
     const textoCodificado = encodeURIComponent(textoPuro);
 
-    const url = `https://whatsapp.com{telefoneWhatsApp}&text=${textoCodificado}`;
+    // Detecta se está no telemóvel ou no computador
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const url = isMobile
+      ? `https://whatsapp.com{telefoneWhatsApp}&text=${textoCodificado}`
+      : `https://whatsapp.com{telefoneWhatsApp}&text=${textoCodificado}`;
 
-    // Mostra feedback visual no botão antes de redirecionar
     const botao = formOrcamento.querySelector('button[type="submit"]');
     if (botao) {
       botao.textContent = "A abrir o WhatsApp...";
     }
 
-    // Redireciona diretamente na mesma aba (evita bloqueio de pop-up)
+    // Cria ou atualiza um link manual de segurança caso o navegador bloqueie
+    let linkReserva = document.getElementById('link-reserva-wpp');
+    if (!linkReserva) {
+      linkReserva = document.createElement('p');
+      linkReserva.id = 'link-reserva-wpp';
+      linkReserva.style.marginTop = '15px';
+      linkReserva.style.textAlign = 'center';
+      formOrcamento.appendChild(linkReserva);
+    }
+    linkReserva.innerHTML = `<a href="${url}" target="_blank" style="color: #38bdf8; text-decoration: underline;">Se não abriu automaticamente, clique aqui para enviar no WhatsApp</a>`;
+
+    // Tenta abrir o WhatsApp
     window.location.href = url;
   });
 }
-
-
