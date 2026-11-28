@@ -24,10 +24,17 @@ if (formOrcamento) {
     const textoPuro = `Olá, Saimone Tech!\n\n*Nome:* ${nome}\n*Serviço desejado:* ${servico}\n*Detalhes:* ${mensagem}`;
     const textoCodificado = encodeURIComponent(textoPuro);
 
-    // Usa ://whatsapp.com que funciona tanto no celular quanto no WhatsApp Web do PC
-    const url = `https://://whatsapp.com/send?phone=${telefoneWhatsApp}&text=${textoCodificado}`;
+    const url = `https://whatsapp.com{telefoneWhatsApp}&text=${textoCodificado}`;
 
-    window.open(url, '_blank');
+    // Mostra feedback visual no botão antes de redirecionar
+    const botao = formOrcamento.querySelector('button[type="submit"]');
+    if (botao) {
+      botao.textContent = "A abrir o WhatsApp...";
+    }
+
+    // Redireciona diretamente na mesma aba (evita bloqueio de pop-up)
+    window.location.href = url;
   });
 }
+
 
